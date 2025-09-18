@@ -1,0 +1,20 @@
+/* Bootstrap custom overrides for SGM-PORTFOLIO */
+:root {
+  --primary-color: #00f7ff;
+  --secondary-color: #ff00ff;
+  --accent-color-1: #f97316;
+  --accent-color-2: #10b981;
+  --accent-color-3: #6366f1;
+  --accent-color-4: #ec4899;
+  --background-color: #0a0a1a;
+  --card-background: rgba(18, 18, 38, 0.7);
+  --glow-color: rgba(0, 247, 255, 0.5);
+  --text-color: #e0e6f0;
+  --header-font: 'Exo 2', 'Orbitron', 'Rajdhani', sans-serif;
+  --body-font: 'Space Grotesk', 'Rajdhani', sans-serif;
+}
+body {
+  background: var(--background-color) !important;
+  color: var(--text-color) !important;
+  font-family: var(--body-font);
+}

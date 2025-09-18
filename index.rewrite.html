@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGM-PORTFOLIO</title>
+
+    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    
+    <div id="preloader">
+        <div class="loader-text">Booting Portfolio...</div>
+        <div class="loader-bar"></div>
+    </div>
+
+    
+    <canvas id="bg"></canvas>
+
+    
+    <nav class="navbar">
+    <a href="#home" class="nav-logo"></a>
+        <div class="nav-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#experience" class="nav-link">Experience</a></li>
+            <li><a href="#certifications" class="nav-link">certifications</a></li>
+            <li><a href="#resume" class="nav-link">Resume</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+            
+
+        </ul>
+    </nav>
+
+    
+    <main class="content">
+        
+        
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <div class="profile-pic-container">
+                    <img src="./assets/images/profile-2.jpg" alt="Sri Ganesh Menni" class="profile-pic">
+                </div>
+                <h1 class="title-glow" data-text="Hi, I’m Sri Ganesh  👋">
+                    Hi, I’m Sri Ganesh Menni<span class="wave">👋</span>
+                </h1>
+                <h2 class="subtitle-major">Software Engineer & Web Developer</h2>
+                <p class="subtitle" id="typewriter"></p>
+                <div class="hero-links">
+                    <a href="path/to/your/resume.pdf" class="hero-btn" download>Download Resume</a>
+                    <a href="#projects" class="hero-btn">View Projects</a>
+                    <a href="#contact" class="hero-btn">Contact Me</a>
+                </div>
+            </div>
+
+       
+
+
+        
+    <section id="about" class="section-layout animate-on-scroll" data-aos="fade-right">
+            <h2 class="section-title centered">ABOUT ME</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        I’m a 3rd-year Computer Science student with a strong foundation in Web Development, Data Structures, and Problem-Solving. I enjoy building interactive, AI-powered applications that combine creativity with technology.
+                    </p>
+                    <h3>Highlights:</h3>
+                    <ul>
+                        <li><i class="fas fa-chevron-right"></i> Skilled in HTML, CSS, JavaScript, Java, MySQL, C++.</li>
+                        <li><i class="fas fa-chevron-right"></i> Passionate about Full-Stack Web Development, AI Integration, and Automation.</li>
+                        <li><i class="fas fa-chevron-right"></i> Strong problem-solving mindset with interest in DSA & real-world applications.</li>
+                    </ul>
+                    <p class="fun-fact">
+                        “Always curious, always building 🚀 — whether it’s futuristic web apps or AI-powered automation.”
+                    </p>
+                </div>
+                <div class="about-graphic">
+                    <div class="hero-visual">
+                        <div class="tech-cube">
+                            <div class="face front"><canvas class="cube-particles" data-face="front"></canvas></div>
+                            <div class="face back"><canvas class="cube-particles" data-face="back"></canvas></div>
+                            <div class="face right"><canvas class="cube-particles" data-face="right"></canvas></div>
+                            <div class="face left"><canvas class="cube-particles" data-face="left"></canvas></div>
+                            <div class="face top"><canvas class="cube-particles" data-face="top"></canvas></div>
+                            <div class="face bottom"><canvas class="cube-particles" data-face="bottom"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+    <section id="skills" class="section-layout animate-on-scroll" data-aos="zoom-in-up">
+            <h2 class="section-title centered">TECH MATRIX</h2>
+            <div class="skills-container">
+                <div class="skills-row" style="display: flex; gap: 3rem; flex-wrap: wrap;">
+                    <div class="skill-category" style="flex:1; min-width:260px;">
+                        <h3>Frontend</h3>
+                        <div class="skills-grid">
+                            <div class="skill-item" data-aos="fade-right">
+                                <img src="assets/images/logos/icons8-html5-48.png" alt="HTML" class="tech-logo" />
+                                <span>HTML</span>
+                            </div>
+                            <div class="skill-item" data-aos="fade-right" data-aos-delay="100">
+                                <img src="assets/images/logos/icons8-css3-48.png" alt="CSS" class="tech-logo" />
+                                <span>CSS</span>
+                            </div>
+                            <div class="skill-item" data-aos="fade-right" data-aos-delay="200">
+                                <img src="assets/images/logos/icons8-javascript-48.png" alt="JavaScript" class="tech-logo" />
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="skill-item" data-aos="fade-right" data-aos-delay="300">
+                                <img src="assets/images/logos/icons8-react-48.png" alt="React" class="tech-logo" />
+                                <span>React</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-category" style="flex:1; min-width:260px;">
+                        <h3>Backend & Databases</h3>
+                        <div class="skills-grid">
+                            <div class="skill-item" data-aos="fade-left">
+                                <img src="assets/images/logos/icons8-node-js-48.png" alt="Node.js" class="tech-logo" />
+                                <span>Node.js</span>
+                            </div>
+                            <div class="skill-item" data-aos="fade-left" data-aos-delay="100">
+                                <img src="assets/images/logos/icons8-java-48.png" alt="Java" class="tech-logo" />
+                                <span>Java</span>
+                            </div>
+                            <div class="skill-item" data-aos="fade-left" data-aos-delay="200">
+                                <img src="assets/images/logos/icons8-mysql-48.png" alt="MySQL" class="tech-logo" />
+                                <span>MySQL</span>
+                            </div>
+                            <div class="skill-item" data-aos="fade-left" data-aos-delay="300">
+                                <img src="assets/images/logos/icons8-mongo-db-48.png" alt="MongoDB" class="tech-logo" />
+                                <span>MongoDB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Programming & Tools</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item" data-aos="zoom-in">
+                            <img src="assets/images/logos/icons8-cpp-48.png" alt="C++" class="tech-logo" />
+                            <span>C++</span>
+                        </div>
+                        <div class="skill-item" data-aos="zoom-in" data-aos-delay="100">
+                            <img src="assets/images/logos/icons8-python-48.png" alt="Python" class="tech-logo" />
+                            <span>Python</span>
+                        </div>
+                        <div class="skill-item" data-aos="zoom-in" data-aos-delay="200">
+                            <img src="assets/images/logos/icons8-git-48.png" alt="Git" class="tech-logo" />
+                            <span>Git</span>
+                        </div>
+                        <div class="skill-item" data-aos="zoom-in" data-aos-delay="300">
+                            <img src="assets/images/logos/icons8-aws-48.png" alt="AWS" class="tech-logo" />
+                            <span>AWS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+           
+         
+
+<section id="coding-profiles" class="section-layout animate-on-scroll" data-aos="fade-up">
+    <h2 class="section-title centered animate-on-scroll">CODING PROFILES</h2>
+        <div class="carousel-wrapper coding-carousel-wrapper" style="position:relative;">
+            <button class="coding-carousel-btn left" id="coding-left" aria-label="Previous profile" style="position:absolute;left:-80px;top:50%;transform:translateY(-50%);z-index:2;"><i class="fas fa-chevron-left"></i></button>
+            <div class="carousel coding-carousel" id="coding-carousel"></div>
+            <button class="coding-carousel-btn right" id="coding-right" aria-label="Next profile" style="position:absolute;right:-80px;top:50%;transform:translateY(-50%);z-index:2;"><i class="fas fa-chevron-right"></i></button>
+        </div>
+</section>
+
+<script>
+        (function(){
+            // Demo data, replace with live data if available
+            const codingProfiles = [
+                {
+                    img: 'assets/images/coding_profiles/icons8-leetcode-48.png',
+                    title: 'LeetCode',
+                    sub: 'Competitive Programming',
+                    username: 'sriganeshmenni',
+                    problems: 100,
+                    rating: '-',
+                    link: 'https://leetcode.com/u/sriganeshmenni/'
+                },
+                {
+                    img: 'assets/images/coding_profiles/icons8-codechef-100.png',
+                    title: 'CodeChef',
+                    sub: 'DSA & Contests',
+                    username: 'sriganeshmenni',
+                    problems: 50,
+                    rating: '1★',
+                    link: 'https://www.codechef.com/users/sriganeshmenni'
+                },
+                {
+                    img: 'assets/images/coding_profiles/icons8-geeksforgeeks-48.png',
+                    title: 'GeeksforGeeks',
+                    sub: 'Learning & Practice',
+                    username: 'sriganeshmenni',
+                    problems: 120,
+                    rating: '-',
+                    link: 'https://auth.geeksforgeeks.org/user/sriganeshmenni/'
+                },
+                {
+                    img: 'assets/images/coding_profiles/icons8-hackerrank-48.png',
+                    title: 'HackerRank',
+                    sub: 'Certifications',
+                    username: 'sriganeshmenni',
+                    problems: 80,
+                    rating: 'SQL(3★), Java(2★)',
+                    link: 'https://www.hackerrank.com/profile/sriganeshmenni'
+                },
+                {
+                    img: 'assets/images/coding_profiles/icons8-codeforces-48.png',
+                    title: 'Codeforces',
+                    sub: 'Global Contests',
+                    username: 'sriganeshmenni',
+                    problems: 20,
+                    rating: '-',
+                    link: 'https://codeforces.com/profile/sriganeshmenni'
+                }
+            ];
+
+            const carousel = document.getElementById('coding-carousel');
+            const leftBtn = document.getElementById('coding-left');
+            const rightBtn = document.getElementById('coding-right');
+            let angle = 0;
+            const n = codingProfiles.length;
+            const theta = 360 / n;
+
+                function buildCarousel() {
+                    carousel.innerHTML = '';
+                    // Use the card width for translateZ to increase spacing
+                    const cardWidth = 320; // match CSS .card width
+                    const tz = (cardWidth / 2) / Math.tan(Math.PI / n) + 160; // +160 for more spacing
+                    codingProfiles.forEach((profile, i) => {
+                        const card = document.createElement('div');
+                        card.className = 'card';
+                        card.innerHTML = `
+                            <div class=\"coding-card-content\">
+                                <img class=\"coding-logo\" src=\"${profile.img}\" alt=\"${profile.title}\" />
+                                <div class=\"content\">
+                                    <h3>${profile.title}</h3>
+                                    <span>${profile.sub}</span>
+                                    <div class=\"coding-profile-details\">
+                                        <div><b>Username:</b> <span>${profile.username}</span></div>
+                                        <div><b>Problems:</b> <span>${profile.problems}</span></div>
+                                        <div><b>Rating:</b> <span>${profile.rating}</span></div>
+                                    </div>
+                                    <button class=\"coding-profile-btn\" onclick=\"window.open('${profile.link}','_blank')\">View Profile</button>
+                                </div>
+                            </div>
+                        `;
+                        const rotation = theta * i;
+                        card.style.transform = `rotateY(${rotation}deg) translateZ(${tz}px)`;
+                        carousel.appendChild(card);
+                    });
+                }
+
+            function rotate(dir) {
+                angle += dir * theta;
+                carousel.style.transform = `translateZ(-300px) rotateY(${angle}deg)`;
+            }
+
+            leftBtn.onclick = () => rotate(1);
+            rightBtn.onclick = () => rotate(-1);
+
+            // Auto-rotate carousel
+            let autoRotate = setInterval(() => rotate(-1), 2000);
+
+            // Pause auto-rotation on hover
+            carousel.addEventListener('mouseenter', () => clearInterval(autoRotate));
+            carousel.addEventListener('mouseleave', () => {
+                autoRotate = setInterval(() => rotate(-1), 3000);
+            });
+
+            buildCarousel();
+        })();
+</script>
+
+
+        
+    <section id="projects" class="section-layout animate-on-scroll" data-aos="fade-left">
+            <h2 class="section-title centered">PROJECT VAULT</h2>
+
+            <div class="project-slider-wrapper">
+                <div class="project-slider-container" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-slider-track">
+                        <!-- Slides by JS -->
+                    </div>
+                </div>
+                <div class="project-slider-nav">
+                    <button class="project-slider-btn up" aria-label="Previous project"><i class="fas fa-chevron-up"></i></button>
+                    <button class="project-slider-btn down" aria-label="Next project"><i class="fas fa-chevron-down"></i></button>
+                </div>
+            </div>
+
+        </section>
+
+        
+    <section id="experience" class="section-layout animate-on-scroll" data-aos="fade-up-right">
+            <h2 class="section-title centered">Experience</h2>
+            <div class="experience-timeline">
+                <div class="timeline-item-exp" data-aos="fade-right" data-aos-delay="100">
+                    <h3>Team Projects (SkillSwap, Care Connect)</h3>
+                    <p>Collaborated with 5+ members, handled Frontend/UI/UX, AI integration, and animations.</p>
+                </div>
+                <div class="timeline-item-exp" data-aos="fade-left" data-aos-delay="300">
+                    <h3>Community Service Project (Sanitation Revolution)</h3>
+                    <p>Worked on awareness campaigns using tech-enabled presentations. Developed team coordination & project management skills.</p>
+                </div>
+            </div>
+        </section>
+
+        
+    <section id="education" class="section-layout animate-on-scroll" data-aos="fade-up-left">
+            <h2 class="section-title centered">ACADEMIC GRID</h2>
+            <div class="education-timeline">
+                <div class="education-track"></div>
+                <div class="edu-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="edu-year">2023 - Present</div>
+                    <div class="edu-details">
+                        <h3>B.Tech in Computer Science</h3>
+                        <p>Aditya Engineering College, Andhra Pradesh</p>
+                    </div>
+                </div>
+                <div class="edu-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="edu-year">2021 - 2023</div>
+                    <div class="edu-details">
+                        <h3>Intermediate</h3>
+                        <p>Aditya Junior College</p>
+                    </div>
+                </div>
+                <div class="edu-item" data-aos="fade-up" data-aos-delay="500">
+                    <div class="edu-year">2021</div>
+                    <div class="edu-details">
+                        <h3>SSC</h3>
+                        <p>Surya Chandra E.M High School</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="certifications" class="section-layout" data-aos="zoom-in">
+            <h2 class="section-title  centered animate-on-scroll">Verified Credentials</h2>
+            <div class="credentials-wrapper animate-on-scroll">
+                <button class="slider-btn prev animate-arrow" aria-label="Previous credential">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="cert-slider-container">
+                    <div class="cert-slider-track">
+                        
+                    </div>
+                </div>
+                <button class="slider-btn next animate-arrow" aria-label="Next credential">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="slider-dots"></div>
+        </section>
+
+        
+        <section id="resume" class="section-layout animate-on-scroll" data-aos="fade-up">
+            <h2 class="section-title centered" style="color: var(--primary-color);">RESUME</h2>
+            <div style="display: flex; flex-direction: row; align-items: flex-start; justify-content: center; gap: 3rem; min-height: 30vh; flex-wrap: wrap;">
+                <div style="flex: 0 0 auto; min-width: 340px; max-width: 340px; display: flex; flex-direction: column; align-items: flex-start;">
+                    <iframe id="resume-frame" src="./assets/resume.pdf" width="340" height="480" style="border:2px solid var(--primary-color); border-radius: 10px; box-shadow: 0 2px 8px var(--primary-color); background: transparent; transition: all 0.3s;" allowfullscreen></iframe>
+                </div>
+                <div style="flex: 1 1 0; display: flex; flex-direction: column; align-items: flex-end; gap: 1.2rem; min-width: 260px;">
+                    <a href="./assets/resume.pdf" download style="display: inline-block; padding: 0.7rem 1.3rem; font-size: 1.02rem; font-family: var(--header-font); color: #fff; background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); border: none; border-radius: 9px; box-shadow: 0 2px 8px var(--primary-color); text-decoration: none; transition: background 0.2s, box-shadow 0.2s; font-weight: 700; letter-spacing: 0.7px;">Download Resume</a>
+                    <a href="./Digital_resume/index.html" style="display: inline-block; padding: 0.7rem 1.3rem; font-size: 1.02rem; font-family: var(--header-font); color: #fff; background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); border: none; border-radius: 9px; box-shadow: 0 2px 8px var(--primary-color); text-decoration: none; transition: background 0.2s, box-shadow 0.2s; font-weight: 700; letter-spacing: 0.7px;">Digital Resume</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Media 3D Carousel Section -->
+        <section id="social-media-3d" class="section-layout animate-on-scroll" data-aos="zoom-in-up">
+            <h2 class="section-title centered" style="color: var(--secondary-color);">Social Media</h2>
+            <div class="sm3d-stage-wrap">
+                <div class="sm3d-controls">
+                    <button id="sm3d-prev" class="sm3d-btn">◀ Prev</button>
+                    <button id="sm3d-next" class="sm3d-btn">Next ▶</button>
+                    <button id="sm3d-playPause" class="sm3d-btn">Pause</button>
+                </div>
+                <div class="sm3d-stage">
+                    <div class="sm3d-carousel" id="sm3d-carousel"></div>
+                    <div class="sm3d-dots" id="sm3d-dots"></div>
+                </div>
+            </div>
+        </section>
+    <section id="contact" class="section-layout animate-on-scroll" data-aos="fade-up">
+            <h2 class="section-title centered">INITIATE CONTACT</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <p>Have a project, an opportunity, or just want to talk tech? My inbox is always open.</p>
+                    <div class="social-links-contact">
+                        <a href="https://www.linkedin.com/in/sriganesh-menni" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                        <a href="https://github.com/sriganeshmenni" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                        <a href="mailto:mennisriganesh@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <textarea name="message" placeholder="Your Message" required></textarea>
+                    <button type="submit" class="submit-btn">Send Transmission</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <script src="contact-particles.js"></script>
+
+    
+    <footer>
+    <p>DESIGNED BY - SRI GANESH MENNI  | &copy; 2025</p>
+    </footer>
+
+    
+    <a href="#home" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+        
+        <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+        <script>
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true,
+            });
+        </script>
+        <script src="script.js"></script>
+</main>
+    <script src="coding-profiles.js"></script>
+    <script>
+    // Attach a unique particle system to each cube face
+    document.querySelectorAll('.cube-particles').forEach(canvas => {
+        canvas.width = canvas.parentElement.offsetWidth;
+        canvas.height = canvas.parentElement.offsetHeight;
+        // Clone the particle.js logic for each face
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+        const mouse = { x: null, y: null, radius: 80 };
+        canvas.addEventListener('mousemove', e => {
+            const rect = canvas.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+        });
+        class Particle {
+            constructor(x, y, dirX, dirY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.dirX = dirX;
+                this.dirY = dirY;
+                this.size = size;
+                this.baseSize = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.shadowColor = this.color;
+                ctx.shadowBlur = 10;
+                ctx.fillStyle = this.color;
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+            update() {
+                if (this.x + this.size > canvas.width || this.x - this.size < 0) this.dirX = -this.dirX;
+                if (this.y + this.size > canvas.height || this.y - this.size < 0) this.dirY = -this.dirY;
+                this.x += this.dirX;
+                this.y += this.dirY;
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < mouse.radius) {
+                    if (this.size < 8) this.size += 0.4;
+                } else {
+                    if (this.size > this.baseSize) this.size -= 0.2;
+                }
+                this.draw();
+            }
+        }
+        function initParticles() {
+            particlesArray = [];
+            let num = (canvas.width * canvas.height) / 3500;
+            for (let i = 0; i < num; i++) {
+                let size = Math.random() * 2 + 1;
+                let x = Math.random() * (canvas.width - size * 2);
+                let y = Math.random() * (canvas.height - size * 2);
+                let dirX = (Math.random() - 0.5) * 1.2;
+                let dirY = (Math.random() - 0.5) * 1.2;
+                let color = `rgba(${Math.floor(Math.random()*200+55)},${Math.floor(Math.random()*200+55)},${Math.floor(Math.random()*200+55)},0.8)`;
+                particlesArray.push(new Particle(x, y, dirX, dirY, size, color));
+            }
+        }
+        function connectLines() {
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a + 1; b < particlesArray.length; b++) {
+                    let dx = particlesArray[a].x - particlesArray[b].x;
+                    let dy = particlesArray[a].y - particlesArray[b].y;
+                    let distance = dx * dx + dy * dy;
+                    if (distance < 9000) {
+                        let opacity = 1 - distance / 9000;
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particlesArray.forEach(p => p.update());
+            connectLines();
+            requestAnimationFrame(animateParticles);
+        }
+        window.addEventListener('resize', () => {
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+            initParticles();
+        });
+        initParticles();
+        animateParticles();
+    });
+    </script>
+
+    <!-- Responsive Three.js Nebula Background (script-rewrite.js) -->
+    <script type="module">
+      import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js';
+      let scene, camera, renderer, nebula, stars = [];
+      function initNebulaBG() {
+        const canvas = document.getElementById('bg');
+        if (!canvas) return;
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
+        camera.position.z = 60;
+        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setClearColor(0x0a0a1a, 1);
+        const nebulaGeometry = new THREE.PlaneGeometry(200, 200);
+        const nebulaMaterial = new THREE.MeshBasicMaterial({ color: 0x00f7ff, transparent: true, opacity: 0.08 });
+        nebula = new THREE.Mesh(nebulaGeometry, nebulaMaterial);
+        scene.add(nebula);
+        for (let i = 0; i < 120; i++) {
+          const starGeo = new THREE.SphereGeometry(Math.random() * 0.4 + 0.1, 8, 8);
+          const starMat = new THREE.MeshBasicMaterial({ color: 0xffffff, opacity: Math.random() * 0.7 + 0.3, transparent: true });
+          const star = new THREE.Mesh(starGeo, starMat);
+          star.position.set((Math.random() - 0.5) * 180, (Math.random() - 0.5) * 120, Math.random() * -100);
+          scene.add(star);
+          stars.push(star);
+        }
+        animate();
+        window.addEventListener('resize', onWindowResize);
+      }
+      function animate() {
+        requestAnimationFrame(animate);
+        nebula.rotation.z += 0.0007;
+        stars.forEach(star => {
+          star.position.x += Math.sin(Date.now() * 0.0001 + star.position.y) * 0.01;
+          star.position.y += Math.cos(Date.now() * 0.0001 + star.position.x) * 0.01;
+        });
+        renderer.render(scene, camera);
+      }
+      function onWindowResize() {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      }
+      window.addEventListener('DOMContentLoaded', initNebulaBG);
+    </script>
+</body>
+
+</html>

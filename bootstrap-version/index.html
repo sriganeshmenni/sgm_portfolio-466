@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGM-PORTFOLIO (Bootstrap Version)</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Bootstrap Overrides -->
+  <link rel="stylesheet" href="style-bootstrap.css">
+  <!-- Animation Libraries -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, easing: 'ease-in-out', once: true });
+  </script>
+  <style>
+    /* Parallax effect for hero/profile */
+    .parallax {
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+    }
+    /* Animated gradient border */
+    .animated-border {
+      border: 4px solid;
+      border-image: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--accent-color-1), var(--accent-color-4)) 1;
+      animation: borderGlow 2s linear infinite alternate;
+    }
+    @keyframes borderGlow {
+      0% { box-shadow: 0 0 16px var(--primary-color); }
+      100% { box-shadow: 0 0 32px var(--secondary-color); }
+    }
+    /* Floating/bobbing icons */
+    .float-anim { animation: floatY 2.5s ease-in-out infinite alternate; }
+    @keyframes floatY { 0%{transform:translateY(0);} 100%{transform:translateY(-18px);} }
+    /* Rotating icons */
+    .spin-anim { animation: spin 3s linear infinite; }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    /* Animated SVG divider */
+    .svg-divider { display: block; width: 100%; height: 60px; }
+    /* Animated heading entrance */
+    .heading-animate span { opacity: 0; display: inline-block; transform: translateY(30px); animation: headingIn 0.7s forwards; }
+    .heading-animate span.animated { opacity: 1; transform: translateY(0); }
+    @keyframes headingIn { to { opacity: 1; transform: translateY(0); } }
+    /* Confetti burst */
+    .confetti { position: fixed; pointer-events: none; z-index: 9999; }
+    /* Animated progress bar */
+    .progress-bar-animated { animation: progressBarGrow 2s cubic-bezier(.4,1.4,.6,1) forwards; }
+    @keyframes progressBarGrow { from { width: 0; } to { width: 100%; } }
+    /* Animated input highlight */
+    .form-control:focus { box-shadow: 0 0 0 2px var(--primary-color); border-color: var(--primary-color); transition: box-shadow 0.3s; }
+    /* Page fade transition */
+    .fade-section { opacity: 0; transition: opacity 0.7s; }
+    .fade-section.visible { opacity: 1; }
+  </style>
+  <script>
+    // Animated heading entrance
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.heading-animate').forEach(h => {
+        const text = h.textContent;
+        h.innerHTML = '';
+        text.split('').forEach((ch, i) => {
+          const span = document.createElement('span');
+          span.textContent = ch;
+          setTimeout(() => span.classList.add('animated'), 40 * i);
+          h.appendChild(span);
+        });
+      });
+    });
+    // Confetti burst on button click
+    function confettiBurst(x, y) {
+      for(let i=0;i<30;i++){
+        const conf = document.createElement('div');
+        conf.className = 'confetti';
+        conf.style.left = x+'px';
+        conf.style.top = y+'px';
+        conf.style.width = '8px';
+        conf.style.height = '8px';
+        conf.style.background = `hsl(${Math.random()*360},100%,60%)`;
+        conf.style.borderRadius = '50%';
+        conf.style.transform = `translate(-50%,-50%) scale(${Math.random()+0.5})`;
+        conf.style.transition = 'all 1.2s cubic-bezier(.4,1.4,.6,1)';
+        document.body.appendChild(conf);
+        setTimeout(()=>{
+          conf.style.left = (x + (Math.random()-0.5)*200)+'px';
+          conf.style.top = (y + (Math.random()-0.5)*200)+'px';
+          conf.style.opacity = 0;
+        },10);
+        setTimeout(()=>conf.remove(),1300);
+      }
+    }
+    document.querySelectorAll('button, .btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const rect = btn.getBoundingClientRect();
+        confettiBurst(rect.left+rect.width/2, rect.top+rect.height/2);
+      });
+    });
+    // Typewriter effect for certification bar
+    document.addEventListener('DOMContentLoaded', function() {
+      const cert = document.querySelector('.certification');
+      if(cert && cert.textContent.includes('RHCSA Certified')){
+        let txt = 'RHCSA Certified|', i = 0;
+        cert.textContent = '';
+        function type() {
+          if(i < txt.length) {
+            cert.textContent += txt.charAt(i);
+            i++;
+            setTimeout(type, 90);
+          }
+        }
+        type();
+      }
+    });
+    // Fade-in sections on scroll
+    document.querySelectorAll('.fade-section').forEach(sec => {
+      sec.classList.remove('visible');
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting) sec.classList.add('visible');
+        });
+      }, { threshold: 0.2 });
+      observer.observe(sec);
+    });
+  </script>
+</head>
+<body style="background: #0a0a1a; color: #e0e6f0; font-family: 'Space Grotesk', 'Rajdhani', sans-serif;">
+  <!-- Preloader Section (Bootstrap) -->
+  <div id="preloader" class="position-fixed top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center align-items-center" style="background: var(--background-color); z-index: 1050; transition: opacity 0.5s;">
+    <div class="loader-text fw-bold mb-3" style="color: var(--primary-color); font-family: var(--header-font); font-size: 1.3rem; letter-spacing: 1.5px;">Booting Portfolio...</div>
+    <div class="loader-bar bg-primary rounded-pill" style="width: 200px; height: 3px; background: var(--primary-color); animation: loading 1.5s linear forwards;"></div>
+  </div>
+  <style>
+    @keyframes loading { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @media (max-width: 600px) {
+      #preloader .loader-bar { width: 120px !important; }
+      #preloader .loader-text { font-size: 1rem !important; }
+    }
+    @media (max-width: 400px) {
+      #preloader .loader-bar { width: 80px !important; height: 2px !important; }
+      #preloader .loader-text { font-size: 0.85rem !important; text-align: center; }
+    }
+    @media (max-width: 350px) {
+      #preloader .loader-bar { width: 60px !important; }
+      #preloader .loader-text { font-size: 0.7rem !important; }
+    }
+  </style>
+  <!-- Nebula Three.js Canvas Background -->
+  <canvas id="bg" class="position-fixed top-0 start-0 w-100 h-100" style="z-index: -1; pointer-events: none; background: #0a0a1a;"></canvas>
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js';
+    let scene, camera, renderer, nebula, stars = [];
+    function initNebulaBG() {
+      const canvas = document.getElementById('bg');
+      if (!canvas) return;
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
+      camera.position.z = 60;
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setClearColor(0x0a0a1a, 1);
+      const nebulaGeometry = new THREE.PlaneGeometry(200, 200);
+      const nebulaMaterial = new THREE.MeshBasicMaterial({ color: 0x00f7ff, transparent: true, opacity: 0.08 });
+      nebula = new THREE.Mesh(nebulaGeometry, nebulaMaterial);
+      scene.add(nebula);
+      for (let i = 0; i < 120; i++) {
+        const starGeo = new THREE.SphereGeometry(Math.random() * 0.4 + 0.1, 8, 8);
+        const starMat = new THREE.MeshBasicMaterial({ color: 0xffffff, opacity: Math.random() * 0.7 + 0.3, transparent: true });
+        const star = new THREE.Mesh(starGeo, starMat);
+        star.position.set((Math.random() - 0.5) * 180, (Math.random() - 0.5) * 120, Math.random() * -100);
+        scene.add(star);
+        stars.push(star);
+      }
+      animate();
+      window.addEventListener('resize', onWindowResize);
+    }
+    function animate() {
+      requestAnimationFrame(animate);
+      nebula.rotation.z += 0.0007;
+      stars.forEach(star => {
+        star.position.x += Math.sin(Date.now() * 0.0001 + star.position.y) * 0.01;
+        star.position.y += Math.cos(Date.now() * 0.0001 + star.position.x) * 0.01;
+      });
+      renderer.render(scene, camera);
+    }
+    function onWindowResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+    window.addEventListener('DOMContentLoaded', initNebulaBG);
+  </script>
+
+  <!-- Navbar (Bootstrap) -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background: rgba(10,10,26,0.6); backdrop-filter: blur(12px); z-index: 1000;">
+    <div class="container-fluid">
+      <a class="navbar-brand nav-logo fw-bold" href="#home" style="color: var(--primary-color); font-family: var(--header-font);">SGM</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Enhanced Hero Section (Bootstrap, matches original) -->
+  <section id="home" class="hero-section d-flex flex-column justify-content-center align-items-center text-center min-vh-100 pt-5" style="position:relative; z-index:1;">
+    <div class="hero-content">
+      <div class="hex-frame mx-auto mb-4">
+        <div class="hexagon-glow">
+          <img src="../assets/images/profile-2.jpg" alt="Sri Ganesh Menni" class="profile-pic w-100 h-100">
+        </div>
+      </div>
+      <h1 class="title-glow fw-bold mb-2" style="font-family: var(--header-font); font-size:clamp(2rem,3vw,3rem); color:#fff; text-shadow:0 0 18px var(--primary-color), 0 0 32px var(--secondary-color);">
+        Hi, I’m Sri Ganesh Menni <span class="wave">👋</span>
+      </h1>
+      <h2 class="subtitle-major mb-2" style="font-family: var(--header-font); font-size:clamp(1.5rem,4vw,2.5rem); color:var(--primary-color); text-shadow:0 0 18px var(--primary-color), 0 0 32px var(--secondary-color);">Software Engineer & Web Developer</h2>
+      <div class="certification mb-3" style="color: var(--accent-color-1); font-size:2rem; font-weight:700; text-shadow:0 0 10px var(--accent-color-1);">RHCSA Certified<span class="blinking">|</span></div>
+      <div class="hero-links d-flex flex-wrap justify-content-center gap-3 mt-4">
+        <a href="../assets/resume.pdf" class="hero-btn btn fw-bold px-4 py-2 neon-btn" download>Download Resume</a>
+        <a href="#projects" class="hero-btn btn fw-bold px-4 py-2 neon-btn">View Projects</a>
+        <a href="#contact" class="hero-btn btn fw-bold px-4 py-2 neon-btn">Contact Me</a>
+      </div>
+    </div>
+  </section>
+  <style>
+    .hex-frame {
+      width: 240px; height: 240px; display: flex; align-items: center; justify-content: center;
+    }
+    .hexagon-glow {
+      width: 100%; height: 100%;
+      clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0% 50%);
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--accent-color-1), var(--accent-color-4));
+      padding: 6px;
+      box-shadow: 0 0 32px 8px var(--primary-color), 0 0 64px 16px var(--secondary-color);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hexagon-glow img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 18px; box-shadow: 0 0 24px var(--primary-color);
+      clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0% 50%);
+    }
+    .title-glow, .subtitle-major {
+      text-shadow: 0 0 18px var(--primary-color), 0 0 32px var(--secondary-color), 0 0 2px #fff;
+    }
+    .certification {
+      color: var(--accent-color-1); font-size: 2rem; font-weight: 700; text-shadow: 0 0 10px var(--accent-color-1);
+    }
+    .blinking { animation: blink 1s steps(2, start) infinite; }
+    @keyframes blink { to { opacity: 0; } }
+    .neon-btn {
+      border: 2px solid var(--primary-color) !important;
+      color: #11dd8b !important;
+      background: transparent !important;
+      border-radius: 12px;
+      box-shadow: 0 4px 32px 0 rgba(0,255,255,0.12), 0 1.5px 8px 0 var(--accent-color-3);
+      text-shadow: 0 0 8px var(--primary-color);
+      transition: color 0.25s, box-shadow 0.25s, transform 0.25s, background 0.25s;
+    }
+    .neon-btn:hover, .neon-btn:focus {
+      color: #fff !important;
+      background: linear-gradient(120deg, rgba(0,255,247,0.18), rgba(255,0,230,0.13), rgba(255,230,0,0.13), rgba(0,255,106,0.13), rgba(255,106,0,0.13), rgba(0,170,255,0.13), rgba(255,0,122,0.13), rgba(0,255,247,0.18)) !important;
+      box-shadow: 0 8px 40px 0 #00fff7, 0 2px 16px 0 #ff00e6, 0 0 32px 0 #ffe600;
+      transform: translateY(-6px) scale(1.07) rotateY(8deg) skewX(-2deg);
+      border-color: transparent !important;
+    }
+    .wave { animation: wave-animation 2.5s infinite; display: inline-block; }
+    @keyframes wave-animation {
+      0% { transform: rotate(0deg); }
+      10% { transform: rotate(14deg); }
+      20% { transform: rotate(-8deg); }
+      30% { transform: rotate(14deg); }
+      40% { transform: rotate(-4deg); }
+      50% { transform: rotate(10deg); }
+      60% { transform: rotate(0deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @media (max-width:600px){
+      .hex-frame{width:120px;height:120px;}
+      .hero-links{flex-direction:column;gap:0.7rem;}
+      .certification{font-size:1.1rem;}
+    }
+    @media (max-width:350px){
+      .hex-frame{width:80px;height:80px;}
+      .title-glow{font-size:1.1rem;}
+      .subtitle-major{font-size:0.9rem;}
+    }
+  </style>
+
+  <!-- About Me Section (Bootstrap) -->
+  <section id="about" class="section-layout animate-on-scroll py-5" style="background: transparent;">
+    <div class="container">
+      <h2 class="section-title text-center mb-5 fw-bold" style="font-family: var(--header-font); font-size:clamp(1.5rem,4vw,2.2rem); background:linear-gradient(90deg,#39ff14,#00aaff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;">ABOUT ME</h2>
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7 col-12">
+          <p class="mb-3">I’m a 3rd-year Computer Science student with a strong foundation in Web Development, Data Structures, and Problem-Solving. I enjoy building interactive, AI-powered applications that combine creativity with technology.</p>
+          <h3 class="fw-bold" style="color: var(--accent-color-1);">Highlights:</h3>
+          <ul class="list-unstyled mb-3">
+            <li class="mb-2"><i class="fas fa-chevron-right me-2" style="color: var(--primary-color);"></i>Skilled in HTML, CSS, JavaScript, Java, MySQL, C++.</li>
+            <li class="mb-2"><i class="fas fa-chevron-right me-2" style="color: var(--primary-color);"></i>Passionate about Full-Stack Web Development, AI Integration, and Automation.</li>
+            <li class="mb-2"><i class="fas fa-chevron-right me-2" style="color: var(--primary-color);"></i>Strong problem-solving mindset with interest in DSA & real-world applications.</li>
+          </ul>
+          <p class="fst-italic mt-4" style="color: var(--secondary-color); font-size:1.2rem;">“Always curious, always building 🚀 — whether it’s futuristic web apps or AI-powered automation.”</p>
+        </div>
+        <div class="col-lg-5 col-12 d-flex justify-content-center">
+          <div class="hero-visual d-none d-lg-block">
+            <div class="tech-cube position-relative mx-auto" style="width:180px;height:180px;">
+              <!-- Cube faces with animated particles (handled by JS) -->
+              <div class="face front position-absolute w-100 h-100"><canvas class="cube-particles" data-face="front"></canvas></div>
+              <div class="face back position-absolute w-100 h-100"><canvas class="cube-particles" data-face="back"></canvas></div>
+              <div class="face right position-absolute w-100 h-100"><canvas class="cube-particles" data-face="right"></canvas></div>
+              <div class="face left position-absolute w-100 h-100"><canvas class="cube-particles" data-face="left"></canvas></div>
+              <div class="face top position-absolute w-100 h-100"><canvas class="cube-particles" data-face="top"></canvas></div>
+              <div class="face bottom position-absolute w-100 h-100"><canvas class="cube-particles" data-face="bottom"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <style>
+    .tech-cube { perspective: 800px; }
+    .cube-particles { width: 100%; height: 100%; display: block; }
+    @media (max-width: 991px) {
+      .hero-visual { display: none !important; }
+    }
+  </style>
+
+  <!-- Tech Matrix / Skills Section (Bootstrap) -->
+  <section id="skills" class="section-layout animate-on-scroll py-5" style="background: transparent;">
+    <div class="container">
+      <h2 class="section-title text-center mb-5 fw-bold" style="font-family: var(--header-font); font-size:clamp(1.5rem,4vw,2.2rem); background:linear-gradient(90deg,#39ff14,#00aaff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;">TECH MATRIX</h2>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card bg-transparent border-0">
+            <div class="card-body">
+              <h3 class="fw-bold mb-3">Frontend</h3>
+              <div class="d-flex flex-wrap gap-3">
+                <div class="skill-item d-flex flex-column align-items-center justify-content-center p-3 rounded-3" style="background: var(--card-background); width:110px; height:110px;">
+                  <img src="../assets/images/logos/icons8-html5-48.png" alt="HTML" class="tech-logo mb-2" style="width:36px; height:36px;">
+                  <span class="fw-bold">HTML</span>
+                </div>
+                <div class="skill-item d-flex flex-column align-items-center justify-content-center p-3 rounded-3" style="background: var(--card-background); width:110px; height:110px;">
+                  <img src="../assets/images/logos/icons8-css3-48.png" alt="CSS" class="tech-logo mb-2" style="width:36px; height:36px;">
+                  <span class="fw-bold">CSS</span>
+                </div>
+                <div class="skill-item d-flex flex-column align-items-center justify-content-center p-3 rounded-3" style="background: var(--card-background); width:110px; height:110px;">
+                  <img src="../assets/images/logos/icons8-javascript-48.png" alt="JavaScript" class="tech-logo mb-2" style="width:36px; height:36px;">
+                  <span class="fw-bold">JavaScript</span>
+                </div>
+                <div class="skill-item d-flex flex-column align-items-center justify-content-center p-3 rounded-3" style="background: var(--card-background); width:110px; height:110px;">
+                  <img src="../assets/images/logos/icons8-react-48.png" alt="React" class="tech-logo mb-2" style="width:36px; height:36px;">
+                  <span class="fw-bold">React</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card bg-transparent border-0">
+            <div class="card-body">
+              <h3 class="fw-bold mb-3">Backend & Databases</h3>
+              <div class="d-flex flex-wrap gap-3">
+                <div class="skill-item d-flex flex-column align-items-center justify-content-center p-3 rounded-3" style="background: var(--card-background); width:110px; height:110px;">
+                  <img src="../assets/images/logos/icons8-node-js-48.png" alt="Node.js" class="tech-logo mb-2" style="width:36px; height:36px;">
+                  <span class="fw-bold">Node.js</span>
+                </div>
+                <div class="skill-item d-flex flex-column align-items-center justify-content-center p-3 rounded-3" style="background: var(--card-background); width:110px; height:110px;">
+                  <img src="../assets/images/logos/icons8-java-48.png" alt="Java" class="tech-logo mb-2" style="width:36px; height:36px;">
+                  <span class="fw-bold">Java</span>
+                </div>
+                <div class="skill-item d-flex flex-column align-items-center justify-content-center p-3 rounded-3" style="background: var(--card-background); width:110px; height:110px;">
+                  <img src="../assets/images/logos/icons8-mysql-48.png" alt="MySQL" class="tech-logo mb-2" style="width:36px; height:36px;">
+                  <span class="fw-bold">MySQL</span>
+                </div>
+                <div class="skill-item d-flex flex-column align-items-center justify-content-center p-3 rounded-3" style="background: var(--card-background); width:110px; height:110px;">
+                  <img src="../assets/images/logos/icons8-mongo-db-48.png" alt="MongoDB" class="tech-logo mb-2" style="width:36px; height:36px;">
+                  <span class="fw-bold">MongoDB</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12 col-lg-4">
+          <div class="card bg-transparent border-0">
+            <div class="card-body">
+              <h3 class="fw-bold mb-3">Programming & Tools</h3>
+              <div class="d-flex flex-wrap gap-3">
+                <div class="skill-item d-flex flex-column align-items-center justify-content-center p-3 rounded-3" style="background: var(--card-background); width:110px; height:110px;">
+                  <img src="../assets/images/logos/icons8-cpp-48.png" alt="C++" class="tech-logo mb-2" style="width:36px; height:36px;">
+                  <span class="fw-bold">C++</span>
+                </div>
+                <div class="skill-item d-flex flex-column align-items-center justify-content-center p-3 rounded-3" style="background: var(--card-background); width:110px; height:110px;">
+                  <img src="../assets/images/logos/icons8-python-48.png" alt="Python" class="tech-logo mb-2" style="width:36px; height:36px;">
+                  <span class="fw-bold">Python</span>
+                </div>
+                <div class="skill-item d-flex flex-column align-items-center justify-content-center p-3 rounded-3" style="background: var(--card-background); width:110px; height:110px;">
+                  <img src="../assets/images/logos/icons8-git-48.png" alt="Git" class="tech-logo mb-2" style="width:36px; height:36px;">
+                  <span class="fw-bold">Git</span>
+                </div>
+                <div class="skill-item d-flex flex-column align-items-center justify-content-center p-3 rounded-3" style="background: var(--card-background); width:110px; height:110px;">
+                  <img src="../assets/images/logos/icons8-aws-48.png" alt="AWS" class="tech-logo mb-2" style="width:36px; height:36px;">
+                  <span class="fw-bold">AWS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <style>
+    .skill-item:hover {
+      transform: translateY(-10px) scale(1.05);
+      border: 1.5px solid var(--primary-color);
+      box-shadow: 0 0 20px var(--glow-color);
+      transition: all 0.3s;
+    }
+    .tech-logo { background: #fff; border-radius: 50%; box-shadow: 0 2px 8px rgba(0,247,255,0.10); border: 2px solid #e0e6f0; }
+    @media (max-width:600px){
+      .skill-item{width:80px;height:80px;}
+      .tech-logo{width:28px;height:28px;}
+    }
+  </style>
+
+  <!-- Coding Profiles Carousel Section (Bootstrap) -->
+  <section id="coding-profiles" class="section-layout animate-on-scroll py-5">
+    <div class="container">
+      <h2 class="section-title text-center mb-5 fw-bold animate-on-scroll" style="font-family: var(--header-font); font-size:clamp(1.5rem,4vw,2.2rem); background:linear-gradient(90deg,#39ff14,#00aaff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;">CODING PROFILES</h2>
+      <div class="carousel-wrapper coding-carousel-wrapper position-relative">
+        <button class="coding-carousel-btn btn btn-outline-primary position-absolute top-50 start-0 translate-middle-y" id="coding-left" aria-label="Previous profile" style="z-index:2;"><i class="fas fa-chevron-left"></i></button>
+        <div class="carousel coding-carousel d-flex justify-content-center align-items-center" id="coding-carousel" style="min-height:340px;"></div>
+        <button class="coding-carousel-btn btn btn-outline-primary position-absolute top-50 end-0 translate-middle-y" id="coding-right" aria-label="Next profile" style="z-index:2;"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+  <style>
+    .coding-carousel-wrapper { min-height: 360px; }
+    .card { background: var(--card-background); border-radius: 18px; box-shadow: 0 2px 12px 0 rgba(0,247,255,0.07), 0 1px 4px 0 rgba(255,0,255,0.04); border: 2px solid var(--primary-color); width: 320px; margin: 0 10px; transition: transform 0.4s, box-shadow 0.4s; }
+    .card .coding-logo { width: 48px; height: 48px; border-radius: 50%; margin-bottom: 1rem; }
+    .coding-profile-btn { background: var(--primary-color); color: var(--background-color); border: none; border-radius: 6px; padding: 0.5rem 1.2rem; font-weight: 700; margin-top: 1rem; transition: background 0.2s, color 0.2s; }
+    .coding-profile-btn:hover { background: var(--secondary-color); color: #fff; }
+    @media (max-width:600px){
+      .card{width:220px;}
+      .carousel-wrapper{min-height:220px;}
+    }
+    @media (max-width:350px){
+      .card{width:140px;}
+    }
+  </style>
+  <script src="../coding-profiles.js"></script>
+
+  <!-- Project Vault Section (Bootstrap) -->
+  <section id="projects" class="section-layout animate-on-scroll py-5">
+    <div class="container">
+      <h2 class="section-title text-center mb-5 fw-bold" style="font-family: var(--header-font); font-size:clamp(1.5rem,4vw,2.2rem); background:linear-gradient(90deg,#39ff14,#00aaff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;">PROJECT VAULT</h2>
+      <div class="project-slider-wrapper d-flex flex-column align-items-center">
+        <div class="project-slider-container position-relative w-100" style="max-width:900px; height:420px; overflow:hidden; border-radius:32px; background:linear-gradient(135deg,rgba(0,247,255,0.10) 0%,rgba(255,0,255,0.06) 100%); border:2px solid #00fff7; box-shadow:0 0 16px 0 #00fff7,0 0 8px 0 #ff00ff;">
+          <div class="project-slider-track h-100 w-100">
+            <!-- Slides will be injected by JS -->
+          </div>
+        </div>
+        <div class="project-slider-nav d-flex flex-column gap-3 mt-3" style="z-index:2;">
+          <button class="project-slider-btn btn btn-primary rounded-circle" style="width:48px; height:48px;" aria-label="Previous project"><i class="fas fa-chevron-up"></i></button>
+          <button class="project-slider-btn btn btn-primary rounded-circle" style="width:48px; height:48px;" aria-label="Next project"><i class="fas fa-chevron-down"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <style>
+    .project-slider-container { perspective: 1200px; }
+    .project-slider-btn { box-shadow: 0 4px 24px 0 rgba(0,247,255,0.10); transition: background 0.22s, color 0.22s, box-shadow 0.22s, transform 0.22s; }
+    .project-slider-btn:hover { background: linear-gradient(90deg, var(--secondary-color) 0%, var(--primary-color) 100%) !important; color: #fff !important; box-shadow: 0 16px 40px rgba(255,0,255,0.18); transform: translateY(-6px) scale(1.08); }
+    @media (max-width:768px){
+      .project-slider-container{height:320px;}
+      .project-slider-btn{width:36px;height:36px;}
+    }
+    @media (max-width:400px){
+      .project-slider-container{height:200px;}
+    }
+  </style>
+  <script src="../particle.js"></script>
+
+  <!-- Experience Section (Bootstrap) -->
+  <section id="experience" class="section-layout animate-on-scroll py-5">
+    <div class="container">
+      <h2 class="section-title text-center mb-5 fw-bold" style="font-family: var(--header-font); font-size:clamp(1.5rem,4vw,2.2rem); background:linear-gradient(90deg,#39ff14,#00aaff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;">Experience</h2>
+      <div class="experience-timeline mx-auto" style="max-width:1000px;">
+        <div class="timeline-item-exp p-4 mb-4 rounded-4 border border-3" style="background:transparent; border-color:var(--primary-color); box-shadow:0 2px 12px 0 rgba(0,247,255,0.07),0 1px 4px 0 rgba(255,0,255,0.04); transition:transform 0.6s,box-shadow 0.6s,filter 0.5s,border 0.5s;">
+          <h3 class="fw-bold mb-2" style="color:var(--primary-color); letter-spacing:1px; font-size:1rem;">Team Projects (SkillSwap, Care Connect)</h3>
+          <p>Collaborated with 5+ members, handled Frontend/UI/UX, AI integration, and animations.</p>
+        </div>
+        <div class="timeline-item-exp p-4 mb-4 rounded-4 border border-3" style="background:transparent; border-color:var(--primary-color); box-shadow:0 2px 12px 0 rgba(0,247,255,0.07),0 1px 4px 0 rgba(255,0,255,0.04); transition:transform 0.6s,box-shadow 0.6s,filter 0.5s,border 0.5s;">
+          <h3 class="fw-bold mb-2" style="color:var(--primary-color); letter-spacing:1px; font-size:1rem;">Community Service Project (Sanitation Revolution)</h3>
+          <p>Worked on awareness campaigns using tech-enabled presentations. Developed team coordination & project management skills.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <style>
+    .timeline-item-exp:hover {
+      transform: scale(1.06) rotateY(8deg) rotateX(2deg) translateY(-8px);
+      box-shadow: 0 8px 48px 0 rgba(0,247,255,0.18), 0 4px 16px 0 rgba(255,0,255,0.12);
+      filter: brightness(1.08) saturate(1.2);
+      z-index: 2;
+    }
+  </style>
+
+  <!-- Education Section (Bootstrap) -->
+  <section id="education" class="section-layout animate-on-scroll py-5">
+    <div class="container">
+      <h2 class="section-title text-center mb-5 fw-bold" style="font-family: var(--header-font); font-size:clamp(1.5rem,4vw,2.2rem); background:linear-gradient(90deg,#39ff14,#00aaff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;">ACADEMIC GRID</h2>
+      <div class="education-timeline position-relative p-4" style="background:transparent;">
+        <div class="education-track position-absolute top-0 start-0 h-100" style="left:-19px; width:8px; background:var(--accent-color-4); border-radius:20px;"></div>
+        <div class="edu-item position-relative bg-transparent border border-3 rounded-5 mb-4 p-4 ps-5" style="border-color:var(--primary-color); box-shadow:0 2px 12px 0 rgba(0,247,255,0.13),0 1px 4px 0 rgba(255,0,255,0.08);">
+          <div class="edu-year fw-bold mb-2" style="font-family:var(--header-font); font-size:1.5rem; color:var(--primary-color);">2023 - Present</div>
+          <div class="edu-details">
+            <h3 class="fw-bold mb-1" style="color:var(--accent-color-4);">B.Tech in Computer Science</h3>
+            <p>Aditya Engineering College, Andhra Pradesh</p>
+          </div>
+        </div>
+        <div class="edu-item position-relative bg-transparent border border-3 rounded-5 mb-4 p-4 ps-5" style="border-color:var(--primary-color); box-shadow:0 2px 12px 0 rgba(0,247,255,0.13),0 1px 4px 0 rgba(255,0,255,0.08);">
+          <div class="edu-year fw-bold mb-2" style="font-family:var(--header-font); font-size:1.5rem; color:var(--primary-color);">2021 - 2023</div>
+          <div class="edu-details">
+            <h3 class="fw-bold mb-1" style="color:var(--accent-color-4);">Intermediate</h3>
+            <p>Aditya Junior College</p>
+          </div>
+        </div>
+        <div class="edu-item position-relative bg-transparent border border-3 rounded-5 mb-4 p-4 ps-5" style="border-color:var(--primary-color); box-shadow:0 2px 12px 0 rgba(0,247,255,0.13),0 1px 4px 0 rgba(255,0,255,0.08);">
+          <div class="edu-year fw-bold mb-2" style="font-family:var(--header-font); font-size:1.5rem; color:var(--primary-color);">2021</div>
+          <div class="edu-details">
+            <h3 class="fw-bold mb-1" style="color:var(--accent-color-4);">SSC</h3>
+            <p>Surya Chandra E.M High School</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <style>
+    .education-timeline { padding-left: 2.5rem; }
+    @media (max-width:600px){
+      .education-timeline { padding-left: 0.5rem; }
+      .edu-item { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+    }
+  </style>
+
+  <!-- Certifications Section (Bootstrap) -->
+  <section id="certifications" class="section-layout py-5 animate-on-scroll">
+    <div class="container">
+      <h2 class="section-title text-center mb-5 fw-bold animate-on-scroll" style="font-family: var(--header-font); font-size:clamp(1.5rem,4vw,2.2rem); background:linear-gradient(90deg,#39ff14,#00aaff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;">Verified Credentials</h2>
+      <div class="credentials-wrapper animate-on-scroll position-relative">
+        <button class="slider-btn btn btn-outline-primary rounded-circle position-absolute top-50 start-0 translate-middle-y animate-arrow" aria-label="Previous credential" style="z-index:2; width:40px; height:40px;"><i class="fas fa-chevron-left"></i></button>
+        <div class="cert-slider-container mx-auto" style="max-width:900px; overflow:hidden;">
+          <div class="cert-slider-track d-flex align-items-center" style="transition: transform 0.5s ease-in-out;">
+            <!-- Slides will be injected by JS -->
+          </div>
+        </div>
+        <button class="slider-btn btn btn-outline-primary rounded-circle position-absolute top-50 end-0 translate-middle-y animate-arrow" aria-label="Next credential" style="z-index:2; width:40px; height:40px;"><i class="fas fa-chevron-right"></i></button>
+      </div>
+      <div class="slider-dots d-flex justify-content-center mt-3"></div>
+    </div>
+  </section>
+  <style>
+    .cert-slider-container { position: relative; }
+    .cert-slide { flex: 0 0 100%; padding: 0 1rem; display: flex; gap: 2rem; align-items: center; border-radius: 8px; }
+    .cert-image img { width: 100%; border-radius: 8px; border: 2px solid var(--accent-color-3); }
+    .cert-details h3 { color: var(--primary-color); margin-bottom: 1rem; }
+    .cert-download-btn { display: inline-block; padding: 0.6rem 1.5rem; border: 2px solid var(--accent-color-2); color: var(--accent-color-2); text-decoration: none; font-family: var(--header-font); font-weight: bold; transition: all 0.3s; }
+    .cert-download-btn:hover { background: var(--accent-color-2); color: var(--background-color); box-shadow: 0 0 15px var(--accent-color-2); }
+    .slider-btn { background: var(--card-background); border: 1px solid var(--primary-color); color: var(--primary-color); font-size: 1.2rem; }
+    .slider-btn:hover { background: var(--primary-color); color: var(--background-color); }
+    @media (max-width:600px){
+      .cert-slide{flex-direction:column;gap:1rem;}
+    }
+  </style>
+  <script src="../script.js"></script>
+
+  <!-- Resume Section (Bootstrap) -->
+  <section id="resume" class="section-layout animate-on-scroll py-5">
+    <div class="container">
+      <h2 class="section-title text-center mb-5 fw-bold" style="font-family: var(--header-font); color: var(--primary-color); font-size:clamp(1.5rem,4vw,2.2rem);">RESUME</h2>
+      <div class="d-flex flex-row align-items-start justify-content-center gap-4 flex-wrap min-vh-30">
+        <div class="flex-shrink-0" style="min-width:340px; max-width:340px;">
+          <iframe id="resume-frame" src="../assets/resume.pdf" width="340" height="480" style="border:2px solid var(--primary-color); border-radius: 10px; box-shadow: 0 2px 8px var(--primary-color); background: transparent; transition: all 0.3s;" allowfullscreen></iframe>
+        </div>
+        <div class="d-flex flex-column align-items-end gap-3 min-width-260">
+          <a href="../assets/resume.pdf" download class="resume-btn btn fw-bold px-4 py-2" style="background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); color: #fff; border-radius: 9px; box-shadow: 0 2px 8px var(--primary-color); text-decoration: none; font-family: var(--header-font); font-size: 1.02rem; font-weight: 700; letter-spacing: 0.7px;">Download Resume</a>
+          <a href="../Digital_resume/index.html" class="resume-btn btn fw-bold px-4 py-2" style="background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); color: #fff; border-radius: 9px; box-shadow: 0 2px 8px var(--primary-color); text-decoration: none; font-family: var(--header-font); font-size: 1.02rem; font-weight: 700; letter-spacing: 0.7px;">Digital Resume</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <style>
+    @media (max-width:600px){
+      #resume-frame{width:100%!important;height:320px!important;}
+      .min-width-260{min-width:100%!important;align-items:center!important;}
+    }
+  </style>
+
+  <!-- Social Media 3D Carousel Section (Bootstrap) -->
+  <section id="social-media-3d" class="section-layout animate-on-scroll py-5">
+    <div class="container">
+      <h2 class="section-title text-center mb-5 fw-bold" style="font-family: var(--header-font); color: var(--secondary-color); font-size:clamp(1.5rem,4vw,2.2rem);">Social Media</h2>
+      <div class="sm3d-stage-wrap position-relative mx-auto" style="max-width:1200px;">
+        <div class="sm3d-controls d-flex justify-content-center gap-3 mb-3">
+          <button id="sm3d-prev" class="sm3d-btn btn btn-outline-primary">◀ Prev</button>
+          <button id="sm3d-next" class="sm3d-btn btn btn-outline-primary">Next ▶</button>
+          <button id="sm3d-playPause" class="sm3d-btn btn btn-outline-primary">Pause</button>
+        </div>
+        <div class="sm3d-stage d-flex align-items-center justify-content-center position-relative" style="height:380px;">
+          <div class="sm3d-carousel w-100 h-100 position-absolute start-0 top-0" id="sm3d-carousel"></div>
+          <div class="sm3d-dots d-flex justify-content-center mt-3" id="sm3d-dots"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <style>
+    .sm3d-stage { perspective: 1200px; }
+    .sm3d-btn { border-radius: 12px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); transition: background 0.2s, color 0.2s; }
+    .sm3d-btn:hover { background: rgba(255,255,255,0.28); color: #0ea5e9; }
+    .sm3d-dots .dot { width: 13px; height: 13px; border-radius: 50%; background: #e0e7ef; border: 2px solid #bae6fd; cursor: pointer; transition: background 0.2s, border 0.2s; }
+    .sm3d-dots .dot.active { background: #0ea5e9; border: 2px solid #0ea5e9; }
+    @media (max-width:600px){
+      .sm3d-stage{height:220px;}
+    }
+  </style>
+  <script src="../script.js"></script>
+
+  <!-- Contact Section (Bootstrap) -->
+  <section id="contact" class="section-layout animate-on-scroll py-5">
+    <div class="container">
+      <h2 class="section-title text-center mb-5 fw-bold" style="font-family: var(--header-font); font-size:clamp(1.5rem,4vw,2.2rem); background:linear-gradient(90deg,#39ff14,#00aaff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;">INITIATE CONTACT</h2>
+      <div class="contact-container row bg-transparent rounded-3 p-4 mx-0">
+        <div class="col-md-5 mb-4 mb-md-0 contact-info">
+          <p class="mb-4">Have a project, an opportunity, or just want to talk tech? My inbox is always open.</p>
+          <div class="social-links-contact d-flex flex-column gap-2">
+            <a href="https://www.linkedin.com/in/sriganesh-menni" target="_blank" class="text-decoration-none"><i class="fab fa-linkedin me-2"></i> LinkedIn</a>
+            <a href="https://github.com/sriganeshmenni" target="_blank" class="text-decoration-none"><i class="fab fa-github me-2"></i> GitHub</a>
+            <a href="mailto:mennisriganesh@gmail.com" class="text-decoration-none"><i class="fas fa-envelope me-2"></i> Email</a>
+          </div>
+        </div>
+        <div class="col-md-7">
+          <form class="contact-form" id="contactForm">
+            <input type="text" name="name" class="form-control mb-3" placeholder="Your Name" required>
+            <input type="email" name="email" class="form-control mb-3" placeholder="Your Email" required>
+            <textarea name="message" class="form-control mb-3" placeholder="Your Message" required></textarea>
+            <button type="submit" class="submit-btn btn btn-primary w-100">Send Transmission</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <style>
+    .contact-container { background: var(--card-background); border-radius: 10px; }
+    .submit-btn { background: var(--primary-color); color: var(--background-color); font-family: var(--header-font); font-size: 1.2rem; border-radius: 5px; transition: background-color 0.3s; }
+    .submit-btn:hover { background: var(--accent-color-2); color: #fff; }
+    @media (max-width:600px){
+      .contact-container{padding:1rem!important;}
+    }
+  </style>
+
+  <!-- Footer & Back to Top (Bootstrap) -->
+  <footer class="text-center py-4" style="font-family: var(--header-font); font-size: 0.9rem; background: transparent;">
+    <p>DESIGNED BY - SRI GANESH MENNI  | &copy; 2025</p>
+  </footer>
+  <a href="#home" class="back-to-top position-fixed d-flex justify-content-center align-items-center text-decoration-none" style="bottom:2rem; right:2rem; background:var(--primary-color); color:var(--background-color); width:50px; height:50px; border-radius:50%; font-size:1.5rem; z-index:100; opacity:0; visibility:hidden; transform:translateY(20px); transition:opacity 0.3s, visibility 0.3s, transform 0.3s;">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+  <script>
+    // Show/hide back-to-top button
+    window.addEventListener('scroll', function() {
+      const btn = document.querySelector('.back-to-top');
+      if(window.scrollY > 300) {
+        btn.classList.add('visible');
+        btn.style.opacity = '1';
+        btn.style.visibility = 'visible';
+        btn.style.transform = 'translateY(0)';
+      } else {
+        btn.classList.remove('visible');
+        btn.style.opacity = '0';
+        btn.style.visibility = 'hidden';
+        btn.style.transform = 'translateY(20px)';
+      }
+    });
+  </script>
+  <style>
+    .back-to-top.visible { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; }
+    .back-to-top:hover { background: var(--secondary-color) !important; transform: scale(1.1) !important; }
+  </style>
+
+  <!-- Hide Preloader Script -->
+  <script>
+    window.addEventListener('load', function() {
+      const preloader = document.getElementById('preloader');
+      if (preloader) {
+        preloader.style.opacity = '0';
+        preloader.style.pointerEvents = 'none';
+        setTimeout(() => preloader.style.display = 'none', 600);
+      }
+    });
+  </script>
+
+  <!-- Content will be added section by section to match the original project -->
+</body>
+</html>
